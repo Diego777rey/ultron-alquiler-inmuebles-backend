@@ -23,6 +23,7 @@ public interface ClienteMapper extends BaseMapper<Cliente, ClienteInput, Cliente
     @Mapping(target = "observaciones", source = "input.observaciones", qualifiedByName = MappingHelper.TO_UPPER_CASE)
     @Mapping(target = "fechaRegistro", source = "input.fechaRegistro", qualifiedByName = MappingHelper.PARSE_DATE)
     @Mapping(target = "estado", source = "input.estado", qualifiedByName = MappingHelper.DEFAULT_BOOLEAN_TRUE)
+    @Mapping(target = "esInquilino", source = "input.esInquilino", qualifiedByName = MappingHelper.DEFAULT_BOOLEAN_FALSE)
     Cliente toEntity(ClienteInput input, Persona persona);
 
     @Override
@@ -33,6 +34,7 @@ public interface ClienteMapper extends BaseMapper<Cliente, ClienteInput, Cliente
     @Mapping(target = "tipoCliente", source = "tipoCliente", qualifiedByName = MappingHelper.TO_UPPER_CASE)
     @Mapping(target = "observaciones", source = "observaciones", qualifiedByName = MappingHelper.TO_UPPER_CASE)
     @Mapping(target = "fechaRegistro", source = "fechaRegistro", qualifiedByName = MappingHelper.PARSE_DATE)
+    @Mapping(target = "esInquilino", source = "esInquilino")
     void updateEntity(@MappingTarget Cliente cliente, ClienteInput input);
 
     @Override
@@ -51,5 +53,6 @@ public interface ClienteMapper extends BaseMapper<Cliente, ClienteInput, Cliente
     @Mapping(target = "fechaRegistro", expression = "java(com.dev.ultron.utilitarios.DateUtil.now())")
     @Mapping(target = "observaciones", ignore = true)
     @Mapping(target = "estado", constant = "true")
+    @Mapping(target = "esInquilino", constant = "false")
     Cliente toAutomaticoFromPersona(Persona persona);
 }

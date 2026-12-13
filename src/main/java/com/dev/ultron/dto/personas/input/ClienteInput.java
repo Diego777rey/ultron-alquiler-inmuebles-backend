@@ -14,5 +14,6 @@ public record ClienteInput(
         BigDecimal limiteCredito,
         String fechaRegistro,
         String observaciones,
-        Boolean estado) implements Serializable {
+        Boolean estado,
+        Boolean esInquilino) implements Serializable {
 }

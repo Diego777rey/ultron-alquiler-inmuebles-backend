@@ -1,0 +1,23 @@
+type CategoriaOutput {
+    id_categoria: ID
+    nombre: String
+    tipo: String
+    estado: Boolean
+}
+
+type CategoriaPageResponse {
+    content: [CategoriaOutput!]!
+    pageInfo: PageInfo!
+}
+
+input CategoriaInput {
+    nombre: String!
+    tipo: String!
+    estado: Boolean
+}
+
+extend type Mutation {
+    registrarCategoria(input: CategoriaInput!): CategoriaOutput
+    actualizarCategoria(id: ID!, input: CategoriaInput!): CategoriaOutput
+    eliminarCategoria(id: ID!): Boolean
+}

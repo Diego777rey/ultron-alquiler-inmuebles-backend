@@ -12,6 +12,7 @@ type ClienteOutput {
     fechaRegistro: String
     observaciones: String
     estado: Boolean
+    esInquilino: Boolean
 }
 
 type ClientePageResponse {
@@ -29,6 +30,7 @@ input ClienteInput {
     fechaRegistro: String
     observaciones: String
     estado: Boolean
+    esInquilino: Boolean
 }
 
 # ---- MUTATIONS: Operaciones de escritura ----
