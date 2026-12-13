@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import com.dev.ultron.domain.caja.Caja;
 import com.dev.ultron.domain.personas.Cliente;
 
 import jakarta.persistence.Entity;
@@ -37,4 +38,8 @@ public class Cobro implements Serializable {
 
     private LocalDateTime fecha;
     private BigDecimal monto;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_caja")
+    private Caja caja;
 }

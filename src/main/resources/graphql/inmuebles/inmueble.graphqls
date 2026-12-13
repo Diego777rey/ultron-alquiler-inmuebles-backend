@@ -50,6 +50,11 @@ input InmuebleInput {
     estado: Boolean
 }
 
+type InquilinoPageResponse {
+    content: [InquilinoOutput!]!
+    pageInfo: PageInfo!
+}
+
 type InquilinoOutput {
     id_inquilino: ID
     idAlquiler: ID
@@ -101,6 +106,7 @@ type DeudaOutput {
 type CobroOutput {
     id_cobro: ID
     idCliente: ID
+    idCaja: ID
     fecha: String
     monto: BigDecimal
     deudas: [DeudaOutput!]
@@ -114,5 +120,5 @@ extend type Mutation {
     finalizarAlquiler(id: ID!): AlquilerOutput
     registrarInquilino(idAlquiler: ID!, idCliente: ID!): InquilinoOutput
     eliminarInquilino(id: ID!): Boolean
-    cobrarDeudas(idCliente: ID!, idsDeuda: [ID!]!): CobroOutput
+    cobrarDeudas(idCliente: ID!, idsDeuda: [ID!]!, idCaja: ID!): CobroOutput
 }

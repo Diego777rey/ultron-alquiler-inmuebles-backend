@@ -46,6 +46,7 @@ type Query {
     listarAlquileresPorInmueble(idInmueble: ID!): [AlquilerOutput!]!
     buscarAlquilerPorId(id: ID!): AlquilerOutput
     listarInquilinos: [InquilinoOutput!]!
+    listarInquilinosPaginado(page: Int!, size: Int!, filter: String): InquilinoPageResponse!
     listarInquilinosPorAlquiler(idAlquiler: ID!): [InquilinoOutput!]!
     deudasPendientesCliente(idCliente: ID!): [DeudaOutput!]!
 }

@@ -98,6 +98,9 @@ public class AlquilerService {
             if (input.idsInquilinos() != null) {
                 ids.addAll(input.idsInquilinos());
             }
+            if (ids.size() < 2) {
+                throw new IllegalArgumentException("Una casa debe tener más de un inquilino");
+            }
             for (Long idInquilino : ids) {
                 asignarInquilinoInterno(alquiler, exigirCliente(idInquilino));
             }
@@ -154,6 +157,10 @@ public class AlquilerService {
         Inquilino inquilino = inquilinoRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Registro no encontrado con ID: " + id));
         Alquiler alquiler = inquilino.getAlquiler();
+        if ("CASA".equals(alquiler.getParte()) && "ACTIVO".equals(alquiler.getEstado())
+                && inquilinoRepository.countByAlquilerId(alquiler.getId_alquiler()) <= 2) {
+            throw new IllegalArgumentException("Una casa alquilada debe conservar más de un inquilino");
+        }
         inquilinoRepository.delete(inquilino);
         sincronizarCantidad(alquiler);
         return true;
@@ -162,6 +169,18 @@ public class AlquilerService {
     @Transactional(readOnly = true)
     public List<InquilinoOutput> listarInquilinos() {
         return inquilinoRepository.findAllDetalle().stream().map(this::toInquilinoOutput).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public com.dev.ultron.generic.PageResponse<InquilinoOutput> listarInquilinosPaginado(int page, int size, String filter) {
+        int pagina = Math.max(page, 0);
+        int tamanio = size < 1 ? 25 : Math.min(size, 100);
+        String filtro = com.dev.ultron.generic.SearchNormalizer.normalizeFilter(filter);
+        var pageable = org.springframework.data.domain.PageRequest.of(pagina, tamanio);
+        var paginaResultado = filtro == null
+                ? inquilinoRepository.findDetalle(pageable)
+                : inquilinoRepository.search(filtro, pageable);
+        return new com.dev.ultron.generic.PageResponse<>(paginaResultado.map(this::toInquilinoOutput));
     }
 
     @Transactional(readOnly = true)

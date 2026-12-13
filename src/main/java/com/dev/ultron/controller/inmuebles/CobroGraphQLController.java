@@ -26,7 +26,7 @@ public class CobroGraphQLController {
     }
 
     @MutationMapping
-    public CobroOutput cobrarDeudas(@Argument Long idCliente, @Argument List<Long> idsDeuda) {
-        return cobroService.cobrar(idCliente, idsDeuda);
+    public CobroOutput cobrarDeudas(@Argument Long idCliente, @Argument List<Long> idsDeuda, @Argument Long idCaja) {
+        return cobroService.cobrar(idCliente, idsDeuda, idCaja);
     }
 }

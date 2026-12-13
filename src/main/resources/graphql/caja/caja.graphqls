@@ -1,0 +1,69 @@
+type CajaOutput {
+    id_caja: ID
+    nombre: String
+    saldo: BigDecimal
+    estado: Boolean
+    fechaCreacion: String
+}
+
+type MovimientoCajaOutput {
+    id_movimiento: ID
+    idCaja: ID
+    cajaNombre: String
+    tipo: String
+    monto: BigDecimal
+    saldoAnterior: BigDecimal
+    saldoPosterior: BigDecimal
+    motivo: String
+    idCobro: ID
+    idCajaContraparte: ID
+    cajaContraparteNombre: String
+    idTransferencia: ID
+    fecha: String
+}
+
+type MovimientoCajaPageResponse {
+    content: [MovimientoCajaOutput!]!
+    pageInfo: PageInfo!
+}
+
+type CajaPageResponse {
+    content: [CajaOutput!]!
+    pageInfo: PageInfo!
+}
+
+input CajaInput {
+    nombre: String!
+    estado: Boolean
+}
+
+input MovimientoCajaInput {
+    idCaja: ID!
+    monto: BigDecimal!
+    motivo: String
+}
+
+input TransferenciaCajaInput {
+    idCajaOrigen: ID!
+    idCajaDestino: ID!
+    monto: BigDecimal!
+    motivo: String
+}
+
+extend type Query {
+    listarCajas: [CajaOutput!]!
+    listarCajasActivas: [CajaOutput!]!
+    listarCajasPaginado(page: Int!, size: Int!): CajaPageResponse!
+    buscarCajaPorId(id: ID!): CajaOutput
+    historialMovimientosCaja(idCaja: ID!, page: Int!, size: Int!): MovimientoCajaPageResponse!
+}
+
+extend type Mutation {
+    registrarCaja(input: CajaInput!): CajaOutput
+    actualizarCaja(id: ID!, input: CajaInput!): CajaOutput
+    eliminarCaja(id: ID!): Boolean
+    registrarIngresoCaja(input: MovimientoCajaInput!): MovimientoCajaOutput
+    registrarEgresoCaja(input: MovimientoCajaInput!): MovimientoCajaOutput
+    registrarGastoCaja(input: MovimientoCajaInput!): MovimientoCajaOutput
+    transferirCaja(input: TransferenciaCajaInput!): [MovimientoCajaOutput!]!
+}

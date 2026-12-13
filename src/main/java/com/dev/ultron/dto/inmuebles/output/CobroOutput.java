@@ -16,6 +16,7 @@ import lombok.NoArgsConstructor;
 public class CobroOutput implements Serializable {
     private Long id_cobro;
     private Long idCliente;
+    private Long idCaja;
     private String fecha;
     private BigDecimal monto;
     private List<DeudaOutput> deudas;

@@ -9,6 +9,7 @@ import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.dev.ultron.domain.caja.Caja;
 import com.dev.ultron.domain.inmuebles.Alquiler;
 import com.dev.ultron.domain.inmuebles.Cobro;
 import com.dev.ultron.domain.inmuebles.Deuda;
@@ -20,6 +21,7 @@ import com.dev.ultron.repository.inmuebles.AlquilerRepository;
 import com.dev.ultron.repository.inmuebles.CobroRepository;
 import com.dev.ultron.repository.inmuebles.DeudaRepository;
 import com.dev.ultron.repository.personas.ClienteRepository;
+import com.dev.ultron.service.caja.CajaService;
 import com.dev.ultron.utilitarios.DateUtil;
 
 @Service
@@ -30,17 +32,20 @@ public class CobroService {
     private final DeudaRepository deudaRepository;
     private final CobroRepository cobroRepository;
     private final AlquilerService alquilerService;
+    private final CajaService cajaService;
 
     public CobroService(ClienteRepository clienteRepository,
                         AlquilerRepository alquilerRepository,
                         DeudaRepository deudaRepository,
                         CobroRepository cobroRepository,
-                        AlquilerService alquilerService) {
+                        AlquilerService alquilerService,
+                        CajaService cajaService) {
         this.clienteRepository = clienteRepository;
         this.alquilerRepository = alquilerRepository;
         this.deudaRepository = deudaRepository;
         this.cobroRepository = cobroRepository;
         this.alquilerService = alquilerService;
+        this.cajaService = cajaService;
     }
 
     @Transactional
@@ -57,7 +62,7 @@ public class CobroService {
     }
 
     @Transactional
-    public CobroOutput cobrar(Long idCliente, List<Long> idsDeuda) {
+    public CobroOutput cobrar(Long idCliente, List<Long> idsDeuda, Long idCaja) {
         Cliente cliente = exigirCliente(idCliente);
         if (idsDeuda == null || idsDeuda.isEmpty()) {
             throw new IllegalArgumentException("Seleccioná al menos una deuda para cobrar");
@@ -86,6 +91,9 @@ public class CobroService {
                 .fecha(DateUtil.nowDateTime())
                 .monto(total)
                 .build());
+        Caja caja = cajaService.registrarCobro(idCaja, cobro);
+        cobro.setCaja(caja);
+        cobroRepository.save(cobro);
 
         List<DeudaOutput> cobradas = new ArrayList<>();
         for (Deuda deuda : deudas) {
@@ -99,6 +107,7 @@ public class CobroService {
         return CobroOutput.builder()
                 .id_cobro(cobro.getId_cobro())
                 .idCliente(cliente.getId_cliente())
+                .idCaja(caja.getId_caja())
                 .fecha(DateUtil.format(cobro.getFecha()))
                 .monto(cobro.getMonto())
                 .deudas(cobradas)

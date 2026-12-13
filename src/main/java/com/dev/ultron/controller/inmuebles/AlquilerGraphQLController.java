@@ -42,6 +42,12 @@ public class AlquilerGraphQLController {
     }
 
     @QueryMapping
+    public com.dev.ultron.generic.PageResponse<InquilinoOutput> listarInquilinosPaginado(
+            @Argument int page, @Argument int size, @Argument String filter) {
+        return alquilerService.listarInquilinosPaginado(page, size, filter);
+    }
+
+    @QueryMapping
     public List<InquilinoOutput> listarInquilinosPorAlquiler(@Argument Long idAlquiler) {
         return alquilerService.listarInquilinosPorAlquiler(idAlquiler);
     }

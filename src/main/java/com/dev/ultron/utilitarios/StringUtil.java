@@ -22,4 +22,12 @@ public class StringUtil {
     public static String toLowerCase(String str) {
         return str != null ? str.toLowerCase() : null;
     }
+
+    public static String trimToNull(String str) {
+        if (str == null) {
+            return null;
+        }
+        String trimmed = str.trim();
+        return trimmed.isEmpty() ? null : trimmed;
+    }
 }
