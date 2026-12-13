@@ -15,6 +15,7 @@ public interface InmuebleRepository extends JpaRepository<Inmueble, Long> {
     @Query("""
             SELECT i FROM Inmueble i
             LEFT JOIN FETCH i.categoriaCasa
+            LEFT JOIN FETCH i.categoriaMecanizada
             LEFT JOIN FETCH i.categoriaPastura
             LEFT JOIN FETCH i.categoriaBosque
             WHERE i.id_inmueble = :id
@@ -25,6 +26,7 @@ public interface InmuebleRepository extends JpaRepository<Inmueble, Long> {
             value = """
                     SELECT i FROM Inmueble i
                     LEFT JOIN FETCH i.categoriaCasa
+                    LEFT JOIN FETCH i.categoriaMecanizada
                     LEFT JOIN FETCH i.categoriaPastura
                     LEFT JOIN FETCH i.categoriaBosque
                     WHERE LOWER(i.nombre) LIKE LOWER(CONCAT('%', :filter, '%'))
@@ -44,6 +46,7 @@ public interface InmuebleRepository extends JpaRepository<Inmueble, Long> {
             value = """
                     SELECT i FROM Inmueble i
                     LEFT JOIN FETCH i.categoriaCasa
+                    LEFT JOIN FETCH i.categoriaMecanizada
                     LEFT JOIN FETCH i.categoriaPastura
                     LEFT JOIN FETCH i.categoriaBosque
                     ORDER BY i.id_inmueble DESC

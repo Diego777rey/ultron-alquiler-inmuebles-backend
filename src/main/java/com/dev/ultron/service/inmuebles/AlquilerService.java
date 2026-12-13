@@ -272,9 +272,10 @@ public class AlquilerService {
             if (!"LOTE".equals(inmueble.getTipo())) {
                 throw new IllegalArgumentException("Solo un lote puede alquilar la parte mecanizada");
             }
-            if (inmueble.getHectareasMecanizada() == null
-                    || inmueble.getHectareasMecanizada().compareTo(BigDecimal.ZERO) <= 0) {
-                throw new IllegalArgumentException("Este lote no tiene hectáreas mecanizadas para alquilar");
+            boolean tieneHectareas = inmueble.getHectareasMecanizada() != null
+                    && inmueble.getHectareasMecanizada().compareTo(BigDecimal.ZERO) > 0;
+            if (inmueble.getCategoriaMecanizada() == null && !tieneHectareas) {
+                throw new IllegalArgumentException("Este lote no tiene mecanizada para alquilar");
             }
         }
     }

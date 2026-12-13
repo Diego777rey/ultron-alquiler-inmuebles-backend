@@ -20,7 +20,7 @@ import com.dev.ultron.utilitarios.StringUtil;
 @Service
 public class CategoriaService {
 
-    private static final Set<String> TIPOS = Set.of("CASA", "PASTURA", "BOSQUE");
+    private static final Set<String> TIPOS = Set.of("CASA", "PASTURA", "BOSQUE", "MECANIZADA");
 
     private final CategoriaRepository categoriaRepository;
 
@@ -134,7 +134,7 @@ public class CategoriaService {
     private static String normalizarTipo(String tipo) {
         String valor = tipo == null ? "" : tipo.trim().toUpperCase(Locale.ROOT);
         if (!TIPOS.contains(valor)) {
-            throw new IllegalArgumentException("El tipo de categoría debe ser CASA, PASTURA o BOSQUE");
+            throw new IllegalArgumentException("El tipo de categoría debe ser CASA, PASTURA, BOSQUE o MECANIZADA");
         }
         return valor;
     }

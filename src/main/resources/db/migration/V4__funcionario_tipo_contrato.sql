@@ -1,0 +1,2 @@
+ALTER TABLE personas.funcionario
+    ADD COLUMN IF NOT EXISTS tipo_contrato VARCHAR(20) NOT NULL DEFAULT 'CONTRATADO';

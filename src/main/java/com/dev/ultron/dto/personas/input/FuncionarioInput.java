@@ -11,6 +11,7 @@ public record FuncionarioInput(
         PersonaInput persona,
         BigDecimal sueldo,
         String sector,
+        String tipoContrato,
         String fechaIngreso,
         Boolean facePrueba,
         Boolean estado) implements Serializable {

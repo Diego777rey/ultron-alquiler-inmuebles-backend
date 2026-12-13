@@ -20,6 +20,7 @@ public class FuncionarioOutput implements Serializable {
     private PersonaOutput persona;
     private BigDecimal sueldo;
     private String sector;
+    private String tipoContrato;
     private String fechaIngreso;
     private Boolean facePrueba;
     private Boolean estado;

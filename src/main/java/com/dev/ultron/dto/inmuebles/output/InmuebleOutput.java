@@ -22,6 +22,7 @@ public class InmuebleOutput implements Serializable {
     private CategoriaOutput categoriaCasa;
     private BigDecimal precioCasa;
     private BigDecimal hectareasTotales;
+    private CategoriaOutput categoriaMecanizada;
     private BigDecimal hectareasMecanizada;
     private BigDecimal precioMecanizada;
     private CategoriaOutput categoriaPastura;

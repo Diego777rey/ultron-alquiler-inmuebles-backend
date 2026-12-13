@@ -35,6 +35,7 @@ public class Funcionario implements Serializable {
 
     private BigDecimal sueldo;
     private String sector;
+    private String tipoContrato;
     private LocalDate fechaIngreso;
     private boolean facePrueba;
     private boolean estado;

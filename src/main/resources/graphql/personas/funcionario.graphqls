@@ -10,6 +10,7 @@ type FuncionarioOutput {
     persona: PersonaOutput
     sueldo: BigDecimal
     sector: String
+    tipoContrato: String
     fechaIngreso: String
     facePrueba: Boolean
     estado: Boolean
@@ -27,6 +28,7 @@ input FuncionarioInput {
     persona: PersonaInput!
     sueldo: BigDecimal
     sector: String
+    tipoContrato: String
     fechaIngreso: String
     facePrueba: Boolean
     estado: Boolean

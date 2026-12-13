@@ -19,6 +19,7 @@ public interface FuncionarioMapper extends BaseMapper<Funcionario, FuncionarioIn
     @Mapping(target = "id_funcionario", ignore = true)
     @Mapping(target = "persona", source = "persona")
     @Mapping(target = "sector", source = "input.sector", qualifiedByName = MappingHelper.TO_UPPER_CASE)
+    @Mapping(target = "tipoContrato", source = "input.tipoContrato", qualifiedByName = MappingHelper.TO_UPPER_CASE)
     @Mapping(target = "fechaIngreso", source = "input.fechaIngreso", qualifiedByName = MappingHelper.PARSE_DATE)
     @Mapping(target = "facePrueba", source = "input.facePrueba", qualifiedByName = MappingHelper.DEFAULT_BOOLEAN_FALSE)
     @Mapping(target = "estado", source = "input.estado", qualifiedByName = MappingHelper.DEFAULT_BOOLEAN_TRUE)
@@ -29,6 +30,7 @@ public interface FuncionarioMapper extends BaseMapper<Funcionario, FuncionarioIn
     @Mapping(target = "id_funcionario", ignore = true)
     @Mapping(target = "persona", ignore = true)
     @Mapping(target = "sector", source = "sector", qualifiedByName = MappingHelper.TO_UPPER_CASE)
+    @Mapping(target = "tipoContrato", source = "tipoContrato", qualifiedByName = MappingHelper.TO_UPPER_CASE)
     @Mapping(target = "fechaIngreso", source = "fechaIngreso", qualifiedByName = MappingHelper.PARSE_DATE)
     void updateEntity(@MappingTarget Funcionario funcionario, FuncionarioInput input);
 

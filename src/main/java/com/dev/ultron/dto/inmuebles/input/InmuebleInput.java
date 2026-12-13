@@ -11,6 +11,7 @@ public record InmuebleInput(
         Long idCategoriaCasa,
         BigDecimal precioCasa,
         BigDecimal hectareasTotales,
+        Long idCategoriaMecanizada,
         BigDecimal hectareasMecanizada,
         BigDecimal precioMecanizada,
         Long idCategoriaPastura,

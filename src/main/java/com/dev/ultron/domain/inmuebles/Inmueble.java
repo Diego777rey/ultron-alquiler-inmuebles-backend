@@ -39,6 +39,11 @@ public class Inmueble implements Serializable {
 
     private BigDecimal precioCasa;
     private BigDecimal hectareasTotales;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_categoria_mecanizada")
+    private Categoria categoriaMecanizada;
+
     private BigDecimal hectareasMecanizada;
     private BigDecimal precioMecanizada;
 

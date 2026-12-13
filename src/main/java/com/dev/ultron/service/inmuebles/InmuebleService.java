@@ -132,6 +132,7 @@ public class InmuebleService {
                 .categoriaCasa(categoriaService.toOutput(inmueble.getCategoriaCasa()))
                 .precioCasa(inmueble.getPrecioCasa())
                 .hectareasTotales(inmueble.getHectareasTotales())
+                .categoriaMecanizada(categoriaService.toOutput(inmueble.getCategoriaMecanizada()))
                 .hectareasMecanizada(inmueble.getHectareasMecanizada())
                 .precioMecanizada(inmueble.getPrecioMecanizada())
                 .categoriaPastura(categoriaService.toOutput(inmueble.getCategoriaPastura()))
@@ -191,12 +192,23 @@ public class InmuebleService {
                 throw new IllegalArgumentException("Las hectáreas mecanizadas no pueden superar las hectáreas totales");
             }
             inmueble.setHectareasTotales(input.hectareasTotales());
-            inmueble.setHectareasMecanizada(mecanizada);
-            inmueble.setPrecioMecanizada(mecanizada.compareTo(BigDecimal.ZERO) > 0
-                    ? exigirPrecio(input.precioMecanizada(), "mecanizada")
-                    : input.precioMecanizada());
+            if (input.idCategoriaMecanizada() != null) {
+                if (mecanizada.compareTo(BigDecimal.ZERO) <= 0) {
+                    throw new IllegalArgumentException("La mecanizada debe registrar las hectáreas");
+                }
+                inmueble.setCategoriaMecanizada(categoriaService.exigirCategoria(input.idCategoriaMecanizada(), "MECANIZADA"));
+                inmueble.setHectareasMecanizada(mecanizada);
+                inmueble.setPrecioMecanizada(exigirPrecio(input.precioMecanizada(), "mecanizada"));
+            } else if (mecanizada.compareTo(BigDecimal.ZERO) > 0) {
+                throw new IllegalArgumentException("Elegí una categoría de mecanizada para esas hectáreas");
+            } else {
+                inmueble.setCategoriaMecanizada(null);
+                inmueble.setHectareasMecanizada(mecanizada);
+                inmueble.setPrecioMecanizada(input.precioMecanizada());
+            }
         } else {
             inmueble.setHectareasTotales(null);
+            inmueble.setCategoriaMecanizada(null);
             inmueble.setHectareasMecanizada(null);
             inmueble.setPrecioMecanizada(null);
         }

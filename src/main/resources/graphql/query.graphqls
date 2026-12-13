@@ -4,6 +4,7 @@ type Query {
     listarFuncionarios: [FuncionarioOutput!]!
     listarFuncionariosPaginado(page: Int!, size: Int!, filter: String): FuncionarioPageResponse!
     buscarFuncionarioPorId(id: ID!): FuncionarioOutput
+    buscarFuncionarioPorDocumento(documento: String!): FuncionarioOutput
 
     listarClientes: [ClienteOutput!]!
     listarClientesPaginado(page: Int!, size: Int!, filter: String): ClientePageResponse!

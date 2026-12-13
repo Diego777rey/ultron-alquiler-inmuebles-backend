@@ -40,6 +40,11 @@ public class FuncionarioGraphQLController {
         return funcionarioService.buscarFuncionarioPorId(id);
     }
 
+    @QueryMapping
+    public FuncionarioOutput buscarFuncionarioPorDocumento(@Argument String documento) {
+        return funcionarioService.buscarFuncionarioPorDocumento(documento);
+    }
+
     // ==================== MUTATIONS ====================
 
     @MutationMapping

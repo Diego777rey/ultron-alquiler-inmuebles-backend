@@ -73,6 +73,7 @@ public class FuncionarioService extends GenericCrudService<Funcionario, Long> {
         Persona persona = personaService.reutilizarOCrear(input.persona());
 
         Funcionario funcionario = funcionarioMapper.toEntity(input, persona);
+        normalizarTipoContrato(funcionario);
         funcionario = guardar(funcionario);
 
         clienteService.crearClienteAutomaticoSiNoExiste(persona);
@@ -93,6 +94,7 @@ public class FuncionarioService extends GenericCrudService<Funcionario, Long> {
 
         // Actualizar datos de funcionario
         funcionarioMapper.updateEntity(funcionario, input);
+        normalizarTipoContrato(funcionario);
         funcionario = actualizar(funcionario);
 
         return conUsuario(funcionarioMapper.toOutput(funcionario));
@@ -147,6 +149,31 @@ public class FuncionarioService extends GenericCrudService<Funcionario, Long> {
         }
         eliminarPorId(id);
         return true;
+    }
+
+    @Transactional(readOnly = true)
+    public FuncionarioOutput buscarFuncionarioPorDocumento(String documento) {
+        String base = SearchNormalizer.documentoBase(documento);
+        if (base == null) {
+            return null;
+        }
+        return funcionarioRepository.findByPersonaDocumento(base)
+                .map(funcionarioMapper::toOutput)
+                .map(this::conUsuario)
+                .orElse(null);
+    }
+
+    private static void normalizarTipoContrato(Funcionario funcionario) {
+        String tipo = funcionario.getTipoContrato();
+        if (tipo == null || tipo.isBlank()) {
+            funcionario.setTipoContrato("CONTRATADO");
+            return;
+        }
+        String normalizado = tipo.trim().toUpperCase();
+        if (!"CONTRATADO".equals(normalizado) && !"DIARISTA".equals(normalizado)) {
+            throw new IllegalArgumentException("El funcionario debe ser contratado o diarista");
+        }
+        funcionario.setTipoContrato(normalizado);
     }
 
     private FuncionarioOutput conUsuario(FuncionarioOutput output) {

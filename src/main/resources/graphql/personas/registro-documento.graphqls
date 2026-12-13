@@ -1,0 +1,14 @@
+# Búsqueda unificada por documento: reutiliza la misma persona
+# aunque ya esté registrada como cliente, funcionario, propietario o proveedor.
+
+type RegistroDocumentoOutput {
+    persona: PersonaOutput
+    cliente: ClienteOutput
+    funcionario: FuncionarioOutput
+    propietario: PropietarioOutput
+    proveedor: ProveedorOutput
+}
+
+extend type Query {
+    buscarRegistroPorDocumento(documento: String!): RegistroDocumentoOutput
+}
