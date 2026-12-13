@@ -6,12 +6,6 @@ Backend GraphQL del sistema de alquiler de inmuebles. Sigue la misma arquitectur
 
 - Java 21
 - PostgreSQL
-- Base `alquileres`, usuario `ultron`, contraseña `ultron`
-
-```sql
-CREATE USER ultron WITH PASSWORD 'ultron';
-CREATE DATABASE alquileres OWNER ultron;
-```
 
 ## Arranque
 
