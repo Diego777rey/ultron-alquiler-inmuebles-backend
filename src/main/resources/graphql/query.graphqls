@@ -1,0 +1,39 @@
+type Query {
+    status: String
+
+    listarFuncionarios: [FuncionarioOutput!]!
+    listarFuncionariosPaginado(page: Int!, size: Int!, filter: String): FuncionarioPageResponse!
+    buscarFuncionarioPorId(id: ID!): FuncionarioOutput
+
+    listarClientes: [ClienteOutput!]!
+    listarClientesPaginado(page: Int!, size: Int!, filter: String): ClientePageResponse!
+    buscarClientePorId(id: ID!): ClienteOutput
+    buscarClientePorDocumento(documento: String!): ClienteOutput
+
+    listarPropietarios: [PropietarioOutput!]!
+    listarPropietariosPaginado(page: Int!, size: Int!, filter: String): PropietarioPageResponse!
+    buscarPropietarioPorId(id: ID!): PropietarioOutput
+    buscarPropietarioPorDocumento(documento: String!): PropietarioOutput
+
+    proveedores: [ProveedorOutput!]!
+    proveedoresActivos: [ProveedorOutput!]!
+    proveedor(id: ID!): ProveedorOutput
+    proveedorPorRuc(ruc: String!): ProveedorOutput
+    listarProveedoresPaginado(page: Int!, size: Int!, filter: String): ProveedorPageResponse!
+
+    listarRoles: [RoleOutput!]!
+    listarRolesPaginado(page: Int!, size: Int!, filter: String): RolePageResponse!
+    buscarRolePorId(id: ID!): RoleOutput
+    rolesUsuarioPaginado(usuarioId: ID!, page: Int!, size: Int!, filter: String): RolePageResponse!
+    rolesDisponiblesUsuarioPaginado(usuarioId: ID!, page: Int!, size: Int!, filter: String): RolePageResponse!
+
+    listarUsuarios: [UsuarioOutput!]!
+    listarUsuariosPaginado(page: Int!, size: Int!, filter: String): UsuarioPageResponse!
+    buscarUsuarioPorId(id: ID!): UsuarioOutput
+
+    buscarPersonaPorDocumento(documento: String!): PersonaOutput
+}
+
+type Mutation {
+    _empty: String
+}

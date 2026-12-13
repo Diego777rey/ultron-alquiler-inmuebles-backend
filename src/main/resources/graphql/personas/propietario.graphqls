@@ -1,0 +1,35 @@
+type UsuarioResumenOutput {
+    id: ID
+    username: String
+    email: String
+    activo: Boolean
+}
+
+type PropietarioOutput {
+    id_propietario: ID
+    persona: PersonaOutput
+    ruc: String
+    tipoPropietario: String
+    observaciones: String
+    estado: Boolean
+    usuario: UsuarioResumenOutput
+}
+
+type PropietarioPageResponse {
+    content: [PropietarioOutput!]!
+    pageInfo: PageInfo!
+}
+
+input PropietarioInput {
+    persona: PersonaInput!
+    ruc: String
+    tipoPropietario: String
+    observaciones: String
+    estado: Boolean
+}
+
+extend type Mutation {
+    registrarPropietario(input: PropietarioInput!): PropietarioOutput
+    actualizarPropietario(id: ID!, input: PropietarioInput!): PropietarioOutput
+    eliminarPropietario(id: ID!): Boolean
+}

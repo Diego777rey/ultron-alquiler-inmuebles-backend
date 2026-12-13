@@ -1,0 +1,34 @@
+type UsuarioOutput {
+    id: ID
+    username: String
+    email: String
+    activo: Boolean
+    id_funcionario: ID
+    id_propietario: ID
+    funcionario: FuncionarioOutput
+    propietario: PropietarioOutput
+    roles: [RoleOutput!]
+}
+
+type UsuarioPageResponse {
+    content: [UsuarioOutput!]!
+    pageInfo: PageInfo!
+}
+
+input UsuarioInput {
+    username: String!
+    password: String
+    email: String
+    activo: Boolean
+    id_funcionario: ID
+    id_propietario: ID
+    roleIds: [ID!]
+}
+
+extend type Mutation {
+    registrarUsuario(input: UsuarioInput!): UsuarioOutput
+    actualizarUsuario(id: ID!, input: UsuarioInput!): UsuarioOutput
+    eliminarUsuario(id: ID!): Boolean
+    agregarRolAUsuario(usuarioId: ID!, roleId: ID!): UsuarioOutput
+    quitarRolDeUsuario(usuarioId: ID!, roleId: ID!): UsuarioOutput
+}
