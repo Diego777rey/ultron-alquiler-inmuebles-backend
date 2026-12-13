@@ -98,8 +98,8 @@ public class AlquilerService {
             if (input.idsInquilinos() != null) {
                 ids.addAll(input.idsInquilinos());
             }
-            if (ids.size() < 2) {
-                throw new IllegalArgumentException("Una casa debe tener más de un inquilino");
+            if (ids.isEmpty()) {
+                throw new IllegalArgumentException("Una casa debe tener al menos un inquilino");
             }
             for (Long idInquilino : ids) {
                 asignarInquilinoInterno(alquiler, exigirCliente(idInquilino));
@@ -158,8 +158,8 @@ public class AlquilerService {
                 .orElseThrow(() -> new EntityNotFoundException("Registro no encontrado con ID: " + id));
         Alquiler alquiler = inquilino.getAlquiler();
         if ("CASA".equals(alquiler.getParte()) && "ACTIVO".equals(alquiler.getEstado())
-                && inquilinoRepository.countByAlquilerId(alquiler.getId_alquiler()) <= 2) {
-            throw new IllegalArgumentException("Una casa alquilada debe conservar más de un inquilino");
+                && inquilinoRepository.countByAlquilerId(alquiler.getId_alquiler()) <= 1) {
+            throw new IllegalArgumentException("Una casa alquilada debe conservar al menos un inquilino");
         }
         inquilinoRepository.delete(inquilino);
         sincronizarCantidad(alquiler);
