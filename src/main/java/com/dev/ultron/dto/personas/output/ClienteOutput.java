@@ -24,4 +24,5 @@ public class ClienteOutput implements Serializable {
     private String fechaRegistro;
     private String observaciones;
     private Boolean estado;
+    private Boolean esInquilino;
 }

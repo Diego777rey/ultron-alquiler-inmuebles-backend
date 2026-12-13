@@ -1,0 +1,116 @@
+type InmuebleOutput {
+    id_inmueble: ID
+    nombre: String
+    ubicacion: String
+    tipo: String
+    tieneCasa: Boolean
+    categoriaCasa: CategoriaOutput
+    precioCasa: BigDecimal
+    hectareasTotales: BigDecimal
+    hectareasMecanizada: BigDecimal
+    precioMecanizada: BigDecimal
+    categoriaPastura: CategoriaOutput
+    hectareasPastura: BigDecimal
+    precioPastura: BigDecimal
+    categoriaBosque: CategoriaOutput
+    hectareasBosque: BigDecimal
+    observaciones: String
+    estado: Boolean
+    alquilado: Boolean
+    casaAlquilada: Boolean
+    pasturaAlquilada: Boolean
+    mecanizadaAlquilada: Boolean
+    cantidadInquilinosCasa: Int
+    alquileres: [AlquilerOutput!]
+}
+
+type InmueblePageResponse {
+    content: [InmuebleOutput!]!
+    pageInfo: PageInfo!
+}
+
+input InmuebleInput {
+    nombre: String!
+    ubicacion: String
+    tipo: String!
+    tieneCasa: Boolean
+    idCategoriaCasa: ID
+    precioCasa: BigDecimal
+    hectareasTotales: BigDecimal
+    hectareasMecanizada: BigDecimal
+    precioMecanizada: BigDecimal
+    idCategoriaPastura: ID
+    hectareasPastura: BigDecimal
+    precioPastura: BigDecimal
+    idCategoriaBosque: ID
+    hectareasBosque: BigDecimal
+    observaciones: String
+    estado: Boolean
+}
+
+type InquilinoOutput {
+    id_inquilino: ID
+    idAlquiler: ID
+    inmuebleNombre: String
+    parte: String
+    cliente: ClienteOutput
+}
+
+type AlquilerOutput {
+    id_alquiler: ID
+    idInmueble: ID
+    inmuebleNombre: String
+    parte: String
+    cliente: ClienteOutput
+    fechaInicio: String
+    precio: BigDecimal
+    periodicidad: String
+    cantidadInquilinos: Int
+    mesesPagados: Int
+    estado: String
+    fechaFin: String
+    inquilinos: [InquilinoOutput!]
+}
+
+input AlquilerInput {
+    idInmueble: ID!
+    parte: String!
+    idCliente: ID!
+    fechaInicio: String!
+    periodicidad: String!
+    precio: BigDecimal
+    idsInquilinos: [ID!]
+}
+
+type DeudaOutput {
+    id_deuda: ID
+    idAlquiler: ID
+    inmuebleNombre: String
+    parte: String
+    periodo: String
+    monto: BigDecimal
+    tarifa: BigDecimal
+    mesInicio: String
+    mesesPagados: Int
+    periodicidad: String
+    estado: String
+}
+
+type CobroOutput {
+    id_cobro: ID
+    idCliente: ID
+    fecha: String
+    monto: BigDecimal
+    deudas: [DeudaOutput!]
+}
+
+extend type Mutation {
+    registrarInmueble(input: InmuebleInput!): InmuebleOutput
+    actualizarInmueble(id: ID!, input: InmuebleInput!): InmuebleOutput
+    eliminarInmueble(id: ID!): Boolean
+    registrarAlquiler(input: AlquilerInput!): AlquilerOutput
+    finalizarAlquiler(id: ID!): AlquilerOutput
+    registrarInquilino(idAlquiler: ID!, idCliente: ID!): InquilinoOutput
+    eliminarInquilino(id: ID!): Boolean
+    cobrarDeudas(idCliente: ID!, idsDeuda: [ID!]!): CobroOutput
+}

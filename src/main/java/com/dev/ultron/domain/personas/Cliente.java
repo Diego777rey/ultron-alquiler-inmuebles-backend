@@ -39,4 +39,5 @@ public class Cliente implements Serializable {
     private LocalDate fechaRegistro;
     private String observaciones;
     private boolean estado;
+    private boolean esInquilino;
 }

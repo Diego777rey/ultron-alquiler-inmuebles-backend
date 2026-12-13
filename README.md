@@ -27,3 +27,5 @@ CREATE DATABASE alquileres OWNER ultron;
 Usuario inicial: `ADMIN` / `Admin123!`
 
 Un usuario se vincula a un funcionario o a un propietario, nunca a los dos.
+
+Los inmuebles se registran como terreno o lote. Las categorías de casa, pastura y bosque las crea el usuario. Cada parte alquilable (casa, pastura, mecanizada) tiene precio y puede rentarse a un cliente con periodicidad mensual, semestral o anual. La pantalla de cobros lista las deudas pendientes de ese cliente y registra el cobro de las seleccionadas.

@@ -32,6 +32,21 @@ type Query {
     buscarUsuarioPorId(id: ID!): UsuarioOutput
 
     buscarPersonaPorDocumento(documento: String!): PersonaOutput
+
+    listarCategorias(tipo: String): [CategoriaOutput!]!
+    listarCategoriasPaginado(page: Int!, size: Int!, tipo: String, filter: String): CategoriaPageResponse!
+    buscarCategoriaPorId(id: ID!): CategoriaOutput
+
+    listarInmuebles: [InmuebleOutput!]!
+    listarInmueblesPaginado(page: Int!, size: Int!, filter: String): InmueblePageResponse!
+    buscarInmueblePorId(id: ID!): InmuebleOutput
+
+    listarAlquileresActivos: [AlquilerOutput!]!
+    listarAlquileresPorInmueble(idInmueble: ID!): [AlquilerOutput!]!
+    buscarAlquilerPorId(id: ID!): AlquilerOutput
+    listarInquilinos: [InquilinoOutput!]!
+    listarInquilinosPorAlquiler(idAlquiler: ID!): [InquilinoOutput!]!
+    deudasPendientesCliente(idCliente: ID!): [DeudaOutput!]!
 }
 
 type Mutation {
